@@ -1,0 +1,7 @@
+language: minimal
+dist: jammy
+addons:
+  apt:
+    packages:
+      - bats
+script: make test
