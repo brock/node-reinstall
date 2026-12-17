@@ -15,3 +15,7 @@ readme:
 	echo "## Commands" >> README.md
 	echo '' >> README.md
 	./node-reinstall -h | sed -n -e '/Commands:/,// p' | tail -n +3 >> README.md
+
+.PHONY: test
+test:
+	bats test/cli.bats
