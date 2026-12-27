@@ -1,4 +1,5 @@
 BIN ?= node-reinstall
+BATS ?= bats
 PREFIX ?= /usr/local
 USAGE ?= $$(./node-reinstall -h | grep "Usage:")
 
@@ -7,6 +8,10 @@ install:
 
 uninstall:
 	rm -f $(PREFIX)/bin/$(BIN)
+
+.PHONY: test
+test:
+	"$(BATS)" test/
 
 readme:
 	perl -pi -w -e "s/Usage:.*/$(USAGE)/" README.md
