@@ -1,0 +1,7 @@
+language: node_js
+node_js:
+  - "22"
+install:
+  - npm install --prefix "$TRAVIS_BUILD_DIR/.test-tools" --ignore-scripts --no-audit --no-fund bats@1.13.0
+script:
+  - make test BATS="$TRAVIS_BUILD_DIR/.test-tools/node_modules/.bin/bats"

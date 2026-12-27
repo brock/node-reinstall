@@ -28,6 +28,18 @@ This script assumes you are comfortable enough with UNIX to perform these action
 
 ![](img/pay-attention.gif)
 
+## Running the tests
+
+Use [Bats Core](https://github.com/bats-core/bats-core) 1.13.0 and run
+`make test` from this directory. If Bats is outside your path, use
+`make test BATS=/path/to/bats`.
+
+The tests extract just the preflight code into a temporary file and
+substitute fixture values for Node and npm discovery. They skip privilege
+checks and stop at a marker before cleanup. Each case runs with a temporary
+home and an empty command path. No installation is necessary. Do not run
+the installer to prepare the tests.
+
 ## Summary
 This is a complete (and very destructive) tool for re-installing Node.js on OSX and Linux. See the [SO article](http://stackoverflow.com/a/11178106/2083544) for reference and the related [gist that spawned this repo](https://gist.github.com/brock/5b1b70590e1171c4ab54). This deletes ~~everything, yes everything,~~ **a lot of stuff you might want** and completely removes Node.js and NPM and replaces it with the Node Version Manager called [NVM](https://github.com/creationix/nvm). It will attempt to re-install any global NPM modules already installed, and you can opt for Nave instead of NVM if you prefer.
 
