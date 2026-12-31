@@ -90,6 +90,10 @@ Whenever you feel like you need to completely re-install Node and NPM, simply ex
 
     Usage:	node-reinstall [--nave|--nvm|--nvm-latest] [-h|--help] [-v|--version] [NODE_VERSION]
 
+## Tests
+
+With [bats-core](https://github.com/bats-core/bats-core) installed, run `make test` or `make test BATS=/path/to/bats`. The tests use a temporary home and a command allowlist. They do not run real installers or remove Node.
+
 ## Commands
 
 	node-reinstall					re-install node and npm using nvm
